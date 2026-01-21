@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Site Básico Interativo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            padding: 40px;
+            transition: background-color 0.4s;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            background-color: #007bff;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input {
+            padding: 8px;
+            width: 90%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Meu Site Interativo</h1>
+
+    <div class="card">
+        <h2>🎨 Mudar Cor do Fundo</h2>
+        <button onclick="mudarCor()">Mudar cor</button>
+    </div>
+
+    <div class="card">
+        <h2>🔢 Contador</h2>
+        <p id="contador">0</p>
+        <button onclick="diminuir()">-</button>
+        <button onclick="aumentar()">+</button>
+    </div>
+
+    <div class="card">
+        <h2>💬 Mensagem</h2>
+        <input type="text" id="texto" placeholder="Digite algo">
+        <p id="mensagem"></p>
+        <button onclick="mostrarTexto()">Mostrar</button>
+    </div>
+
+    <script>
+        let cores = ["#f2f2f2", "#ffeaa7", "#a29bfe", "#55efc4", "#fab1a0"];
+        let indiceCor = 0;
+
+        function mudarCor() {
+            indiceCor = (indiceCor + 1) % cores.length;
+            document.body.style.backgroundColor = cores[indiceCor];
+        }
+
+        let valor = 0;
+
+        function aumentar() {
+            valor++;
+            document.getElementById("contador").innerText = valor;
+        }
+
+        function diminuir() {
+            valor--;
+            document.getElementById("contador").innerText = valor;
+        }
+
+        function mostrarTexto() {
+            let texto = document.getElementById("texto").value;
+            document.getElementById("mensagem").innerText = "Você digitou: " + texto;
+        }
+    </script>
+
+</body>
+</html>
